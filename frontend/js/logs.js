@@ -27,12 +27,26 @@ let savedScrollPosition = null;
 
 // -----------------------------
 // manage the live stream
+// mode:
+//   undefined -> toggle
+//   true      -> force ON
+//   false     -> force OFF
 // -----------------------------
-function handleLiveToggle() {
+function handleLiveToggle(mode) {
+
+    const newState =
+        typeof mode === "boolean"
+            ? mode
+            : !live;
+
+    if (newState === live) {
+        return;
+    }
+
+    live = newState;
+
     const btn = document.querySelector('[data-action="liveToggle"]');
     const icon = btn.querySelector('i');
-
-    live = !live;
 
     btn.classList.toggle('btn-success', live);
     btn.classList.toggle('btn-outline-secondary', !live);
@@ -116,6 +130,19 @@ function clearFilters() {
 }
 
 // -----------------------------
+// clear selection
+// -----------------------------
+function clearSelection() {
+
+    selectedRows.clear();
+    lastSelectedRowId = null;
+
+    document
+        .querySelectorAll(".log-row.selected")
+        .forEach(r => r.classList.remove("selected"));
+}
+
+// -----------------------------
 // load logs from backend
 // -----------------------------
 async function loadLogs() {
@@ -192,6 +219,8 @@ function renderLogs(text, isNearBottom, previousScroll, previousHeight) {
                 // Shift = interval
                 if (e.shiftKey && lastSelectedRowId !== null) {
 
+                    handleLiveToggle(false);
+
                     const rows = Array.from(
                         document.querySelectorAll(".log-row")
                     ).filter(
@@ -225,6 +254,8 @@ function renderLogs(text, isNearBottom, previousScroll, previousHeight) {
                 // Ctrl = add/remove
                 if (e.ctrlKey) {
 
+                    handleLiveToggle(false);
+
                     if (selectedRows.has(rowId)) {
                         selectedRows.delete(rowId);
                         div.classList.remove("selected");
@@ -236,11 +267,8 @@ function renderLogs(text, isNearBottom, previousScroll, previousHeight) {
                 } else {
 
                     // Single line
-                    selectedRows.clear();
-
-                    document
-                        .querySelectorAll(".log-row.selected")
-                        .forEach(r => r.classList.remove("selected"));
+                    handleLiveToggle(false);
+                    clearSelection();
 
                     selectedRows.add(rowId);
                     div.classList.add("selected");
@@ -257,12 +285,8 @@ function renderLogs(text, isNearBottom, previousScroll, previousHeight) {
 
                 // se la riga non è selezionata la seleziono
                 if (!selectedRows.has(rowId)) {
-
-                    selectedRows.clear();
-
-                    document
-                        .querySelectorAll(".log-row.selected")
-                        .forEach(r => r.classList.remove("selected"));
+                    handleLiveToggle(false);
+                    clearSelection();
 
                     selectedRows.add(rowId);
                     div.classList.add("selected");
@@ -531,7 +555,12 @@ function initEvents() {
     // Esc button
     document.addEventListener('keydown', e => {
         if (e.key === 'Escape') {
+            clearSelection();
             clearFilters();
+            handleLiveToggle(true);
+            if (!loading) {
+                loadLogs();
+            }
         }
     });
 }
@@ -579,11 +608,17 @@ function initDropdown() {
 
                 selectedLogType = item.dataset.value;
 
+                // reset selection
+                clearSelection();
+                handleLiveToggle(true);
+
                 updateDropdownUI(selectedLogType);
 
                 localStorage.setItem("logType", selectedLogType);
 
-                loadLogs();
+                if (!loading) {
+                    loadLogs();
+                }
             });
 
         });
