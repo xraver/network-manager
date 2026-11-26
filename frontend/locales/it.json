@@ -227,6 +227,10 @@
     "logs.app": "App",
     "logs.search": "Cerca log",
     "logs.filter": "Filtri",
+    "logs.copy.no_rows": "Nessuna riga selezionata",
+    "logs.copy.error": "Errore copiando i log",
+    "logs.copy.success.one": "log copiato",
+    "logs.copy.success.many": "log copiati",
 
     "settings.title": "Impostazioni",
     "settings.card.title": "Impostazioni",

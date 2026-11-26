@@ -320,8 +320,10 @@ async function copySelectedLogs() {
         .filter(row => selectedRows.has(row.dataset.rowId))
         .map(row => row.textContent.trim());
 
-    if (!selectedTexts.length) {
-        showToast("No rows selected", false);
+    const count = selectedTexts.length;
+
+    if (!count) {
+        showToast(t("logs.copy.no_rows"), false);
         return;
     }
 
@@ -332,14 +334,18 @@ async function copySelectedLogs() {
         );
 
         showToast(
-            `${selectedTexts.length} log(s) copied`,
+            count === 1
+                ? `1 ${t("logs.copy.success.one")}`
+                : `${count} ${t("logs.copy.success.many")}`,
             true
         );
 
     } catch (err) {
 
+        console.error(err);
+
         showToast(
-            "Error copying logs",
+            t("logs.copy.error"),
             false
         );
     }

@@ -117,12 +117,12 @@ Open your browser and navigate to:
 ```text
 http://localhost:8000
 ```
-For Docker Compose examples and production deployments, see the Wiki.
+For Docker Compose examples and production deployments, see the [Wiki](https://github.com/xraver/network-manager/wiki).
 
 ---
 
 ## 📖 Documentation
-Complete documentation is available in the Wiki:
+Complete documentation is available in the [Wiki](https://github.com/xraver/network-manager/wiki):
 - Getting Started
 - Installation
 - Configuration

@@ -48,7 +48,7 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
         response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
         response.headers["Permissions-Policy"] = (
             "geolocation=(), microphone=(), camera=(), payment=(), usb=(), "
-            "accelerometer=(), autoplay=(), clipboard-read=(), clipboard-write=()"
+            "accelerometer=(), autoplay=(), clipboard-read=(self), clipboard-write=(self)"
         )
 
         # HSTS (richiede HTTPS)

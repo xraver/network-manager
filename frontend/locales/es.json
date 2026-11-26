@@ -227,6 +227,10 @@
     "logs.app": "Aplicación",
     "logs.search": "Buscar registros",
     "logs.filter": "Filtros",
+    "logs.copy.no_rows": "No hay filas seleccionadas",
+    "logs.copy.error": "Error al copiar los registros",
+    "logs.copy.success.one": "registro copiado",
+    "logs.copy.success.many": "registros copiados",
 
     "settings.title": "Configuración",
     "settings.card.title": "Configuración",

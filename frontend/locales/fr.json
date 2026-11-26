@@ -227,6 +227,10 @@
     "logs.app": "Application",
     "logs.search": "Rechercher dans les journaux",
     "logs.filter": "Filtres",
+    "logs.copy.no_rows": "Aucune ligne sélectionnée",
+    "logs.copy.error": "Erreur lors de la copie des journaux",
+    "logs.copy.success.one": "journal copié",
+    "logs.copy.success.many": "journaux copiés",
 
     "settings.title": "Paramètres",
     "settings.card.title": "Paramètres",

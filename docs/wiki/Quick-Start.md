@@ -123,7 +123,7 @@ You should receive an HTTP response from the application.
 
 Review logs:
 ```bash
-docker compose logs --tail=200 network-manager
+docker logs --tail=200 network-manager
 ```
 
 Open the web interface and log in using the configured administrator account.
